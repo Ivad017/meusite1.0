@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davi Duan — Criação de Sites Profissionais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --dark2: #1a1a1a;
+      --white: #f5f0eb;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-dim: rgba(201,168,76,0.15);
+      --blue: #1a3a5c;
+      --blue-light: #2563a8;
+      --text-muted: #888;
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'DM Sans', sans-serif;
+      --display: 'Bebas Neue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ── SELECTION ── */
+    ::selection { background: var(--gold); color: var(--black); }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* ── GOLD LINE TOP ── */
+    .gold-line {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 1.2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      transition: padding 0.4s ease;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 1.5px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 80% at 10% 80%, rgba(26,58,92,0.12) 0%, transparent 60%),
+        var(--black);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-eyebrow-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-eyebrow span {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-name {
+      font-family: var(--display);
+      font-size: clamp(5rem, 12vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.35s forwards;
+    }
+
+    .hero-name .name-last { color: var(--gold); display: block; }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+
+    .hero-text {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #aaa;
+      max-width: 560px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2.2rem;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold-light);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .btn-primary:hover::before { transform: scaleX(1); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2.2rem;
+      background: transparent;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(245,240,235,0.2);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: 4rem;
+      bottom: 6rem;
+      width: 140px;
+      height: 140px;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 1s 1.2s forwards, rotateBadge 20s linear infinite;
+    }
+
+    .hero-badge-inner {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.6;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+    }
+
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .scroll-arrow {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 7rem 4rem;
+      position: relative;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-label-line {
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-label span {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ── PROJECT SECTION ── */
+    #projeto {
+      background: var(--dark);
+      border-top: 1px solid rgba(201,168,76,0.08);
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .projeto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .projeto-visual {
+      position: relative;
+    }
+
+    .projeto-screen {
+      background: var(--dark2);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.05);
+    }
+
+    .screen-bar {
+      background: var(--black);
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .screen-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .screen-dot:nth-child(1) { background: #ff5f57; }
+    .screen-dot:nth-child(2) { background: #ffbd2e; }
+    .screen-dot:nth-child(3) { background: #28ca41; }
+
+    .screen-url {
+      margin-left: 0.8rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      padding: 0.25rem 0.8rem;
+      border-radius: 20px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .screen-body {
+      padding: 2rem;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .screen-hero-bar {
+      height: 90px;
+      background: linear-gradient(135deg, var(--black), rgba(201,168,76,0.08));
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      gap: 1rem;
+    }
+
+    .screen-title-block { flex: 1; }
+    .screen-line { height: 8px; background: rgba(245,240,235,0.15); border-radius: 4px; margin-bottom: 6px; }
+    .screen-line.gold { background: rgba(201,168,76,0.5); width: 60%; }
+    .screen-line.short { width: 40%; }
+
+    .screen-btn {
+      padding: 6px 14px;
+      background: var(--gold);
+      border-radius: 2px;
+      font-size: 0.6rem;
+      color: var(--black);
+      white-space: nowrap;
+    }
+
+    .screen-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .screen-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: 4px;
+      padding: 0.8rem;
+      height: 60px;
+    }
+
+    .projeto-badge {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 2px;
+    }
+
+    .projeto-content .section-title { max-width: 480px; }
+
+    .projeto-text {
+      color: #999;
+      line-height: 1.85;
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tag {
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 2px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── BENEFÍCIOS ── */
+    #beneficios {
+      background: var(--black);
+    }
+
+    .beneficios-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 5rem;
+    }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .beneficio-card {
+      background: var(--dark);
+      padding: 3rem 2.5rem;
+      border: 1px solid rgba(201,168,76,0.06);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s;
+      cursor: default;
+    }
+
+    .beneficio-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .beneficio-card:hover { border-color: rgba(201,168,76,0.25); }
+    .beneficio-card:hover::before { opacity: 1; }
+
+    .beneficio-num {
+      font-family: var(--display);
+      font-size: 4rem;
+      color: rgba(201,168,76,0.08);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      transition: color 0.4s;
+    }
+
+    .beneficio-card:hover .beneficio-num { color: rgba(201,168,76,0.2); }
+
+    .beneficio-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .beneficio-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+    }
+
+    .beneficio-text {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #888;
+    }
+
+    /* ── COMO FUNCIONA ── */
+    #processo {
+      background: var(--dark);
+      border-top: 1px solid rgba(201,168,76,0.08);
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .processo-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 5rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    .step {
+      padding: 0 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .step-num {
+      width: 50px;
+      height: 50px;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--gold);
+      background: var(--dark);
+      position: relative;
+      z-index: 1;
+      transition: all 0.4s;
+    }
+
+    .step:hover .step-num {
+      background: var(--gold);
+      color: var(--black);
+      box-shadow: 0 0 30px rgba(201,168,76,0.3);
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .step-text {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #888;
+    }
+
+    /* ── DIFERENCIAL ── */
+    #diferencial {
+      background: var(--black);
+      text-align: center;
+      padding: 8rem 4rem;
+    }
+
+    .diferencial-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .big-quote {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.35;
+      margin: 2rem 0 3rem;
+    }
+
+    .big-quote strong {
+      font-weight: 600;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .quote-mark {
+      font-family: var(--serif);
+      font-size: 8rem;
+      line-height: 0;
+      color: rgba(201,168,76,0.08);
+      display: block;
+      margin-bottom: -1rem;
+    }
+
+    .diferencial-sub {
+      color: #888;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      max-width: 560px;
+      margin: 0 auto 3rem;
+    }
+
+    /* ── PARA QUEM É ── */
+    #quem {
+      background: var(--dark);
+      border-top: 1px solid rgba(201,168,76,0.08);
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .quem-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 5rem;
+    }
+
+    .segmentos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .segmento {
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.4s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .segmento::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .segmento:hover { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.03); }
+    .segmento:hover::before { transform: scaleX(1); }
+
+    .segmento-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+    .segmento-name {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .segmento-desc {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    /* ── CONTATO ── */
+    #contato {
+      background: linear-gradient(135deg, var(--black) 0%, var(--dark2) 50%, var(--black) 100%);
+      text-align: center;
+      padding: 10rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contato::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.05), transparent);
+    }
+
+    .contato-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+    .contato-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .contato-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .contato-title em { font-style: italic; color: var(--gold); }
+
+    .contato-text {
+      color: #999;
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .whatsapp-number {
+      font-family: var(--display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-bottom: 2.5rem;
+      display: block;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.2rem 3rem;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-whatsapp::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold-light);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .btn-whatsapp:hover::before { transform: scaleX(1); }
+    .btn-whatsapp span { position: relative; z-index: 1; }
+    .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(201,168,76,0.35); }
+
+    .wa-icon { font-size: 1.2rem; }
+
+    /* ── FLOATING WA BUTTON ── */
+    .float-wa {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      z-index: 800;
+      text-decoration: none;
+      transition: all 0.3s;
+      animation: pulse-wa 2.5s ease-in-out infinite;
+    }
+
+    .float-wa:hover {
+      transform: scale(1.1) translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.55);
+    }
+
+    .float-wa-label {
+      position: absolute;
+      right: 72px;
+      background: var(--dark);
+      color: var(--white);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      padding: 0.5rem 1rem;
+      border-radius: 2px;
+      border: 1px solid rgba(201,168,76,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .float-wa:hover .float-wa-label { opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 3rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: #555;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      font-size: 0.78rem;
+      color: #555;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes rotateBadge {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.3); }
+    }
+
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.08); }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      #hero { padding: 7rem 1.5rem 5rem; }
+      .hero-badge { display: none; }
+
+      section { padding: 5rem 1.5rem; }
+
+      .projeto-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .projeto-visual { order: -1; }
+
+      .steps::before { display: none; }
+      .step { padding: 0 1rem; margin-bottom: 2rem; }
+
+      footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+      .footer-links { justify-content: center; }
+
+      #contato { padding: 7rem 1.5rem; }
+      #diferencial { padding: 5rem 1.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; justify-content: center; }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .beneficios-grid { grid-template-columns: 1fr; }
+      .segmentos { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Mobile nav open */
+    nav.open .nav-links {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(10,10,10,0.98);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 1.5rem 2rem;
+      gap: 0;
+      z-index: 850;
+      backdrop-filter: blur(20px);
+    }
+
+    nav.open .nav-links li {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    nav.open .nav-links li:last-child {
+      border-bottom: none;
+      padding-top: 1rem;
+    }
+
+    nav.open .nav-links a {
+      font-size: 0.9rem;
+      display: block;
+      padding: 1rem 0;
+    }
+
+    nav.open .nav-cta {
+      display: block;
+      text-align: center;
+      padding: 0.75rem 1.4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/5583987799672?text=Olá%20Davi%2C%20vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20criação%20de%20sites!" class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <span class="float-wa-label">Falar no WhatsApp</span>
+    💬
+  </a>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Davi<span>.</span>Duan</a>
+    <ul class="nav-links">
+      <li><a href="#projeto">Projeto</a></li>
+      <li><a href="#beneficios">Benefícios</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#quem">Para quem</a></li>
+      <li><a href="https://wa.me/5583987799672?text=Olá%20Davi%2C%20vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20criação%20de%20sites!" class="nav-cta" target="_blank">Falar no WhatsApp</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Desenvolvedor Web Profissional</span>
+      </div>
+
+      <h1 class="hero-name">
+        Davi
+        <span class="name-last">Duan</span>
+      </h1>
+
+      <p class="hero-title">Criação de Sites Profissionais</p>
+
+      <p class="hero-text">
+        Desenvolvo sites modernos, rápidos e estratégicos para negócios que querem se destacar online, atrair mais clientes e aumentar suas vendas. Cada projeto é pensado com foco em design, experiência do usuário e conversão.
+      </p>
+
+      <div class="hero-btns">
+        <a href="https://wa.me/5583987799672?text=Olá%20Davi%2C%20vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20criação%20de%20sites!" class="btn-primary" target="_blank" rel="noopener">
+          <span>💬 Falar no WhatsApp</span>
+        </a>
+
+      </div>
+    </div>
+
+
+
+    <div class="scroll-hint">
+      <span>scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+
+
+  <!-- BENEFÍCIOS -->
+  <section id="beneficios">
+    <div class="beneficios-header reveal">
+      <div class="section-label" style="justify-content:center;">
+        <div class="section-label-line"></div>
+        <span>Por que ter um site</span>
+      </div>
+      <h2 class="section-title" style="text-align:center;">O que um site <em>profissional</em> faz pelo seu negócio</h2>
+    </div>
+
+    <div class="beneficios-grid">
+      <div class="beneficio-card reveal">
+        <div class="beneficio-num">01</div>
+        <div class="beneficio-icon">🎯</div>
+        <h3 class="beneficio-title">Atrai mais clientes online</h3>
+        <p class="beneficio-text">Seu negócio visível 24h por dia, todos os dias. Novos clientes encontram você no Google e chegam prontos para comprar.</p>
+      </div>
+
+      <div class="beneficio-card reveal">
+        <div class="beneficio-num">02</div>
+        <div class="beneficio-icon">💎</div>
+        <h3 class="beneficio-title">Passa mais profissionalismo</h3>
+        <p class="beneficio-text">Um site bem feito transmite confiança imediata. Clientes preferem negócios com presença online sólida e bem apresentada.</p>
+      </div>
+
+      <div class="beneficio-card reveal">
+        <div class="beneficio-num">03</div>
+        <div class="beneficio-icon">📱</div>
+        <h3 class="beneficio-title">Facilita contato via WhatsApp</h3>
+        <p class="beneficio-text">Botões estratégicos levam o visitante direto ao seu WhatsApp com um clique. Contato fácil = mais conversões.</p>
+      </div>
+
+      <div class="beneficio-card reveal">
+        <div class="beneficio-num">04</div>
+        <div class="beneficio-icon">🏆</div>
+        <h3 class="beneficio-title">Destaque da concorrência</h3>
+        <p class="beneficio-text">A maioria das empresas ainda não tem um site de qualidade. Este é seu diferencial competitivo imediato.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="processo">
+    <div class="processo-header reveal">
+      <div class="section-label" style="justify-content:center;">
+        <div class="section-label-line"></div>
+        <span>Como Funciona</span>
+      </div>
+      <h2 class="section-title" style="text-align:center;">Do contato à <em>entrega</em>, simples assim</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Você entra em contato</h3>
+        <p class="step-text">Manda uma mensagem no WhatsApp. Conversamos sobre seu negócio, objetivos e o que você precisa.</p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Criação do modelo inicial</h3>
+        <p class="step-text">Desenvolvo um modelo personalizado do seu site para você visualizar como ficará antes de decidir.</p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Ajustes personalizados</h3>
+        <p class="step-text">Refinamos juntos até o site estar exatamente como você quer: cores, textos, fotos e funcionalidades.</p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h3 class="step-title">Entrega final</h3>
+        <p class="step-text">Seu site no ar, funcionando perfeitamente em todos os dispositivos, pronto para atrair clientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAL -->
+  <section id="diferencial">
+    <div class="diferencial-inner reveal">
+      <div class="section-label" style="justify-content:center;">
+        <div class="section-label-line"></div>
+        <span>Diferencial exclusivo</span>
+      </div>
+
+      <span class="quote-mark">"</span>
+
+      <p class="big-quote">
+        Crio um <strong>modelo do seu site</strong> antes de você contratar — sem compromisso, sem risco.
+      </p>
+
+      <p class="diferencial-sub">
+        Você vê exatamente como ficará o seu site antes de tomar qualquer decisão. Nada de surpresas. Se gostar, a gente fecha. Se não gostar, não tem custo nenhum.
+      </p>
+
+      <a href="https://wa.me/5583987799672?text=Olá%20Davi%2C%20quero%20ver%20o%20modelo%20do%20meu%20site!" class="btn-primary" target="_blank" rel="noopener">
+        <span>Quero ver meu modelo grátis</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PARA QUEM É -->
+  <section id="quem">
+    <div class="quem-header reveal">
+      <div class="section-label" style="justify-content:center;">
+        <div class="section-label-line"></div>
+        <span>Para quem é</span>
+      </div>
+      <h2 class="section-title" style="text-align:center;">Ideal para <em>qualquer negócio</em> local</h2>
+    </div>
+
+    <div class="segmentos">
+      <div class="segmento reveal">
+        <span class="segmento-icon">💈</span>
+        <h3 class="segmento-name">Barbearias</h3>
+        <p class="segmento-desc">Mostre seus serviços e facilite o agendamento online</p>
+      </div>
+
+      <div class="segmento reveal">
+        <span class="segmento-icon">🍽️</span>
+        <h3 class="segmento-name">Restaurantes</h3>
+        <p class="segmento-desc">Cardápio digital, reservas e pedidos via WhatsApp</p>
+      </div>
+
+      <div class="segmento reveal">
+        <span class="segmento-icon">🏥</span>
+        <h3 class="segmento-name">Clínicas</h3>
+        <p class="segmento-desc">Transmita confiança e facilite o agendamento de consultas</p>
+      </div>
+
+      <div class="segmento reveal">
+        <span class="segmento-icon">🛍️</span>
+        <h3 class="segmento-name">Lojas e Serviços</h3>
+        <p class="segmento-desc">Vitrine digital para seus produtos e serviços</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO FINAL -->
+  <section id="contato">
+    <div class="contato-inner">
+      <p class="contato-eyebrow reveal">Pronto para crescer online?</p>
+
+      <h2 class="contato-title reveal">
+        Seu negócio merece um site que<br><em>realmente converte</em>
+      </h2>
+
+      <p class="contato-text reveal">
+        Não perca mais clientes para a concorrência. Vamos criar um site estratégico que trabalha por você 24 horas por dia, atraindo clientes e gerando oportunidades enquanto você foca no seu negócio.
+      </p>
+
+      <span class="whatsapp-number reveal">(83) 98779-9672</span>
+
+      <a href="https://wa.me/5583987799672?text=Olá%20Davi%2C%20vi%20seu%20site%20e%20quero%20criar%20meu%20site%20profissional!" class="btn-whatsapp reveal" target="_blank" rel="noopener">
+        <span class="wa-icon">💬</span>
+        <span>Falar agora no WhatsApp</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Davi<span>.</span>Duan</div>
+    <p class="footer-copy">© 2025 Davi Duan · Todos os direitos reservados</p>
+    <div class="footer-links">
+      <a href="#hero">Início</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="https://wa.me/5583987799672" target="_blank">WhatsApp</a>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.padding = window.scrollY > 60 ? '0.8rem 4rem' : '';
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    hamburger.addEventListener('click', () => navbar.classList.toggle('open'));
+    hamburger.addEventListener('keydown', e => e.key === 'Enter' && navbar.classList.toggle('open'));
+
+    // Close nav on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navbar.classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Parallax on hero grid
+    const heroGrid = document.querySelector('.hero-grid');
+    window.addEventListener('scroll', () => {
+      if (heroGrid) heroGrid.style.transform = `translateY(${window.scrollY * 0.2}px)`;
+    }, { passive: true });
+  </script>
+</body>
+</html>
